@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: def14b3b9c4145cdbc26f6e1c48cf612
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 12385, guid: 0000000000000000e000000000000000, type: 0}
+  disableValidation: 0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Editor/Welcome/Themes/StudioTheme.uss
+  uploadId: 1041446

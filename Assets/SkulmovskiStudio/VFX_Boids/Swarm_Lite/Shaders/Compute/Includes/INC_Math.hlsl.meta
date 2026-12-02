@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9f07ed584d914f2c8b4598bda65ffc6a
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Shaders/Compute/Includes/INC_Math.hlsl
+  uploadId: 1041446

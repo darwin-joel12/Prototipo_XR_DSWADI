@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:ww="SkulmovskiStudio.VFX_Boids.Swarm_Lite.Editor.Welcome"
+         xsi="http://www.w3.org/2001/XMLSchema-instance"
+         engine="UnityEngine.UIElements" editor="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="True">
+
+    <Style src="AssistantWindow.uss" />
+
+    <ui:VisualElement name="root" class="ww-root">
+        <ui:VisualElement name="studio-bar" class="ww-studio-bar">
+            <ui:VisualElement name="studio-logo-slot" class="ww-studio-logo" />
+            <ui:Label name="studio-name" text="Studio Name" class="ww-studio-name" />
+            <ui:VisualElement class="ww-spacer" />
+            <ui:VisualElement name="social-links" class="ww-social-links" />
+            <ui:VisualElement name="theme-toggle-button" class="ww-theme-toggle" tooltip="Switch theme">
+                <ui:VisualElement name="theme-icon-light" class="ww-theme-toggle-icon" />
+                <ui:VisualElement name="theme-icon-dark" class="ww-theme-toggle-icon" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="header" class="ww-header">
+            <ww:RingProgressElement name="progress-ring" class="ww-ring" />
+            <ui:VisualElement class="ww-header-text">
+                <ui:Label name="asset-title" text="Asset Name" class="ww-title" />
+                <ui:Label name="asset-tagline" text="Setup Checklist" class="ww-subtitle" />
+            </ui:VisualElement>
+            <ui:VisualElement name="refresh-button" class="ww-refresh-button" tooltip="Rescan environment">
+                <ui:VisualElement name="refresh-icon" class="ww-refresh-icon" />
+                <ui:Label text="Refresh State" class="ww-refresh-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:ScrollView name="checklist-scroll" class="ww-scroll" vertical-scroller-visibility="Auto">
+            <ui:VisualElement name="checklist-container" class="ww-list" />
+        </ui:ScrollView>
+        <ui:VisualElement name="footer" class="ww-footer">
+            <ui:Label name="footer-disclaimer" text="" class="ww-footer-disclaimer" />
+            <ui:VisualElement class="ww-footer-buttons-row">
+                <ui:Button name="docs-button" text="Open PDF Documentation" class="ww-footer-link" />
+                <ui:VisualElement class="ww-footer-spacer" />
+                <ui:Button name="close-button" text="Close" class="ww-footer-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

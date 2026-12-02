@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: 214fb8100c9447abafcaf5b5a04684d3
+VisualEffectImporter:
+  externalObjects: {}
+  serializedVersion: 1
+  template:
+    name: 
+    category: 
+    description: 
+    icon: {instanceID: 0}
+    thumbnail: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Vfx/Vfx_Fish_Anim_Unlit.vfx
+  uploadId: 1041446

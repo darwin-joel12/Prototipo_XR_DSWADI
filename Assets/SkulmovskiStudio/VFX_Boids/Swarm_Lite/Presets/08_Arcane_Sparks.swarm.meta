@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 7831a5bc21a54460bdc1e4fb47bf25cd
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 5edb895ac2024f5c93b5a8bf8e9bb098, type: 3}
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Presets/08_Arcane_Sparks.swarm
+  uploadId: 1041446

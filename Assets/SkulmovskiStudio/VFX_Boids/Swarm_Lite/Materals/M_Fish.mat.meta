@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 00ea4e23b5cb416798a43b307b2b1acf
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Materals/M_Fish.mat
+  uploadId: 1041446

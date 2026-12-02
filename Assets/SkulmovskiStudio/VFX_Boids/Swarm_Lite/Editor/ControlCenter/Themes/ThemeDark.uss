@@ -1,0 +1,421 @@
+.root {
+    background-color: #070C14;
+}
+
+.studio-bar {
+    background-color: #0B0E14;
+}
+
+.studio-name {
+    color: #8996A8;
+}
+
+.theme-toggle {
+    border-color: #2C3548;
+}
+
+.theme-toggle-icon {
+    background-color: #4FC3DD;
+}
+
+#theme-icon-light {
+    border-right-color: #2C3548;
+}
+
+.social-button {
+    border-color: #2C3548;
+}
+
+.social-button:hover {
+    background-color: #0D1420;
+}
+
+.social-button-label {
+    color: #8996A8;
+}
+
+.header {
+    background-color: #0D1420;
+    border-bottom-color: #1A2434;
+}
+
+.title {
+    color: #E8ECF4;
+}
+
+.subtitle {
+    color: #8996A8;
+}
+
+.footer {
+    background-color: #0D1420;
+    border-top-color: #1A2434;
+}
+
+.footer-disclaimer {
+    color: #5C6678;
+}
+
+.footer-link {
+    color: #FF6B4A;
+}
+
+.footer-link:hover {
+    color: #E8ECF4;
+}
+
+.footer-button {
+    background-color: #1A2434;
+    color: #E8ECF4;
+    border-color: #2C3548;
+}
+
+.footer-button:hover {
+    background-color: #2C3548;
+}
+
+.swarm-ui-search-row {
+    background-color: #0D1420;
+    border-color: #1A2434;
+}
+
+.swarm-ui-search-row:hover {
+    border-color: #2C3548;
+}
+
+.swarm-ui-search-icon {
+    border-color: #8996A8;
+}
+
+.swarm-ui-search-field .unity-base-text-field__input {
+    color: #E8ECF4;
+}
+
+.swarm-ui-hint {
+    color: #8996A8;
+}
+
+.swarm-ui-select-button:hover {
+    background-color: #131C2C;
+}
+
+.swarm-ui-select-icon {
+    -unity-background-image-tint-color: #D7DEE8;
+}
+
+.swarm-ui-select-button:hover .swarm-ui-select-icon {
+    -unity-background-image-tint-color: #73D6EA;
+}
+
+.swarm-ui-dropdown {
+    background-color: #070C14;
+    border-color: #1A2434;
+}
+
+.swarm-ui-dropdown:hover {
+    border-color: #2C3548;
+}
+
+.swarm-ui-dropdown-label {
+    color: #E8ECF4;
+}
+
+.swarm-ui-dropdown-chevron {
+    border-top-color: #8996A8;
+}
+
+.swarm-ui-dropdown-popup {
+    background-color: #0D1420;
+    border-color: #2C3548;
+}
+
+.swarm-ui-dropdown-popup-item {
+    color: #E8ECF4;
+}
+
+.swarm-ui-dropdown-popup-item:hover {
+    background-color: #131C2C;
+}
+
+.swarm-ui-dropdown-popup-item--selected {
+    color: #4FC3DD;
+}
+
+.swarm-ui-primary-button {
+    background-color: #4FC3DD;
+    color: #0B0E14;
+}
+
+.swarm-ui-primary-button:disabled {
+    background-color: #1A2434;
+    color: #5C6678;
+}
+
+.swarm-ui-header-button {
+    border-color: #2C3548;
+}
+
+.swarm-ui-header-button:hover {
+    background-color: #0D1420;
+}
+
+.swarm-ui-header-button-icon {
+    -unity-background-image-tint-color: #D7DEE8;
+}
+
+.swarm-ui-header-button-label {
+    color: #8996A8;
+}
+
+.swarm-ui-header-button:hover .swarm-ui-header-button-icon {
+    -unity-background-image-tint-color: #73D6EA;
+}
+
+.swarm-ui-root-lock-button--active {
+    background-color: #4FC3DD;
+    border-color: #4FC3DD;
+}
+
+.swarm-ui-root-lock-button--active:hover {
+    background-color: #6ED2E6;
+    border-color: #6ED2E6;
+}
+
+.swarm-ui-root-lock-button--active .swarm-ui-header-button-icon {
+    -unity-background-image-tint-color: #0B0E14;
+}
+
+.swarm-ui-root-lock-button--active .swarm-ui-header-button-label {
+    color: #0B0E14;
+}
+
+.swarm-ui-root-lock-button--active:hover .swarm-ui-header-button-icon {
+    -unity-background-image-tint-color: #0B0E14;
+}
+
+.swarm-ui-tool-toolbar-label {
+    color: #8996A8;
+}
+
+.swarm-ui-tool-toolbar-value {
+    color: #E8ECF4;
+}
+
+.swarm-ui-tool-option-row {
+    background-color: #0D1420;
+    border-color: #1A2434;
+}
+
+.swarm-ui-tool-option-toggle {
+    color: #8996A8;
+}
+
+.swarm-ui-tool-option-toggle .unity-toggle__checkmark {
+    border-color: #2C3548;
+    background-color: #070C14;
+}
+
+.swarm-ui-tool-option-toggle:checked .unity-toggle__checkmark {
+    background-color: #4FC3DD;
+    border-color: #4FC3DD;
+}
+
+.swarm-ui-table-header {
+    border-bottom-color: #1A2434;
+}
+
+.swarm-ui-table-header-label {
+    color: #5C6678;
+}
+
+.swarm-ui-table-scroll {
+    background-color: #0D1420;
+    border-color: #1A2434;
+}
+
+.swarm-ui-table-row:hover {
+    background-color: #131C2C;
+}
+
+.swarm-ui-object-button {
+    color: #E8ECF4;
+}
+
+.swarm-ui-object-button:hover {
+    color: #4FC3DD;
+}
+
+.swarm-ui-resolution-field .unity-base-field__input {
+    background-color: #070C14;
+    border-color: #1A2434;
+    color: #E8ECF4;
+}
+
+.swarm-ui-resolution-field .unity-base-field__input:hover {
+    border-color: #2C3548;
+}
+
+.swarm-ui-readonly-cell {
+    color: #8996A8;
+}
+
+.swarm-ui-status--not-baked {
+    color: #8996A8;
+    border-color: #2C3548;
+    background-color: #0A0F18;
+}
+
+.swarm-ui-status--baked,
+.swarm-ui-status--marked {
+    color: #6BCF7F;
+    border-color: #325C3D;
+    background-color: #0D1912;
+}
+
+.swarm-ui-status--preview {
+    color: #4FC3DD;
+    border-color: #285C69;
+    background-color: #0A171D;
+}
+
+.swarm-ui-status--rebake {
+    color: #F2C94C;
+    border-color: #695B27;
+    background-color: #1B180B;
+}
+
+.swarm-ui-status--invalid {
+    color: #F2C94C;
+    border-color: #695B27;
+    background-color: #1B180B;
+}
+
+.swarm-ui-status--failed {
+    color: #FF6B4A;
+    border-color: #713B30;
+    background-color: #1E100D;
+}
+
+.swarm-ui-action-button {
+    background-color: #1A2434;
+    color: #E8ECF4;
+    border-color: #2C3548;
+}
+
+.swarm-ui-action-button:hover {
+    background-color: #2C3548;
+}
+
+.swarm-ui-action-button--primary {
+    background-color: #4FC3DD;
+    border-color: #4FC3DD;
+    color: #0B0E14;
+}
+
+.swarm-ui-action-button--primary:hover {
+    background-color: #6ED2E6;
+    border-color: #6ED2E6;
+}
+
+.swarm-ui-action-button--danger {
+    border-color: #713B30;
+    color: #FF6B4A;
+}
+
+.swarm-ui-action-button--danger:hover {
+    background-color: #1E100D;
+}
+
+.swarm-ui-summary-strip {
+    background-color: #0A0F18;
+    border-color: #1A2434;
+}
+
+.swarm-ui-summary-text {
+    color: #8996A8;
+}
+
+.swarm-ui-settings-foldout {
+    background-color: #0D1420;
+    border-color: #1A2434;
+    color: #E8ECF4;
+}
+
+.swarm-ui-settings-foldout > .unity-foldout__toggle {
+    color: #8996A8;
+}
+
+.swarm-ui-settings-note {
+    color: #5C6678;
+}
+
+.swarm-ui-footer-secondary {
+    background-color: #1A2434;
+    border-color: #2C3548;
+    color: #E8ECF4;
+}
+
+.swarm-ui-footer-secondary:hover {
+    background-color: #2C3548;
+}
+
+.swarm-ui-destructive-button {
+    background-color: #FF6B4A;
+    color: #0B0E14;
+}
+
+.swarm-ui-destructive-button:hover {
+    background-color: #FF8064;
+}
+
+
+.swarm-ui-filter-popup .unity-base-field__input {
+    background-color: #0D1420;
+    border-color: #1A2434;
+    color: #E8ECF4;
+}
+
+.swarm-ui-empty-state {
+    color: #8996A8;
+}
+
+.swarm-ui-settings-foldout .unity-base-field__label {
+    color: #8996A8;
+}
+
+.swarm-ui-settings-foldout .unity-base-field__input {
+    background-color: #070C14;
+    border-color: #1A2434;
+    color: #E8ECF4;
+}
+
+.swarm-ui-settings-foldout .unity-base-field__input:hover {
+    border-color: #2C3548;
+}
+
+.swarm-ui-tool-nav-button:hover {
+    background-color: #131C2C;
+}
+
+
+.swarm-ui-action-icon {
+    -unity-background-image-tint-color: #D7DEE8;
+}
+
+.swarm-ui-action-icon-button:hover .swarm-ui-action-icon {
+    -unity-background-image-tint-color: #73D6EA;
+}
+
+.swarm-ui-object-name {
+    color: #E8ECF4;
+}
+
+.swarm-ui-action-icon-button {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.swarm-ui-action-icon-button:hover {
+    background-color: #131C2C;
+    border-color: transparent;
+}

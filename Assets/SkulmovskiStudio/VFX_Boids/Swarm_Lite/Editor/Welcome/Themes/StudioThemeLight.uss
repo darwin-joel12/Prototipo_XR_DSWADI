@@ -1,0 +1,24 @@
+:root {
+    --ww-accent: #1B8CA8;
+    --ww-accent-text: #FFFFFF;
+
+    --ww-bg: #F4F6FA;
+    --ww-bg-studio-bar: #FFFFFF;
+    --ww-bg-header: #EDEFF4;
+    --ww-bg-card: #FFFFFF;
+    --ww-bg-card-hover: #F0F2F6;
+    --ww-bg-card-reminder: #F7F8FA;
+
+    --ww-border: #DADFE8;
+    --ww-border-strong: #C3CAD6;
+
+    --ww-text-primary: #1C222E;
+    --ww-text-secondary: #5B6577;
+    --ww-text-title: #10151F;
+    --ww-text-muted: #8B93A3;
+
+    --ww-status-ok: #217938;
+    --ww-status-warning: #C98A12;
+    --ww-status-error: #D8483A;
+    --ww-status-manual: #1E40E0;
+}

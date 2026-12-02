@@ -1,0 +1,447 @@
+#pragma kernel cs_main
+#pragma kernel cs_count_lifecycle
+
+#include "Includes/INC_Types.hlsl"
+
+StructuredBuffer<BoidData> _ReadBoids;
+RWStructuredBuffer<BoidData> _WriteBoids;
+StructuredBuffer<ObstacleData> _StaticObstacles;
+StructuredBuffer<ObstacleData> _DynamicObstacles;
+StructuredBuffer<float4> _ReadWanderState;
+RWStructuredBuffer<float4> _WriteWanderState;
+StructuredBuffer<float4> _ReadObstacleRoute;
+RWStructuredBuffer<float4> _WriteObstacleRoute;
+
+uint _BoidCount;
+uint _StaticObstacleCount;
+uint _DynamicObstacleCount;
+float _DeltaTime;
+float _TimeValue;
+float _NeighborRadius;
+float _SeparationRadius;
+float _CohesionWeight;
+float _AlignmentWeight;
+float _SeparationWeight;
+float _MaxSpeed;
+float _MaxForce;
+float _WanderStrength;
+float _WanderFrequency;
+float _WanderPersistence;
+float _AccelerationResponse;
+float _SpeedMultiplierMin;
+float _SpeedMultiplierMax;
+float3 _BoundsCenter;
+float3 _BoundsExtents;
+float _BoundsMargin;
+float _BoundsWeight;
+float _BoundsMaxForce;
+float _BoundsLookAhead;
+int _VolumeShape;
+int _VolumeAllowExit;
+float _VolumeRadius;
+float _VolumeHeight;
+float4 _VolumeRotation;
+float _VolumeReturnGrowth;
+
+float _ObstacleAgentRadius;
+float _ObstacleDetectionDistance;
+float _ObstacleProbeAngle;
+float _ObstacleMaxTurnRate;
+float _ObstacleMinSpeedFactor;
+
+#include "Includes/INC_Math.hlsl"
+#include "Includes/INC_Volume.hlsl"
+#include "Includes/INC_Obstacles.hlsl"
+#include "Includes/INC_Lifecycle.hlsl"
+
+[numthreads(64, 1, 1)]
+void cs_main(uint3 dispatch_thread_id : SV_DispatchThreadID)
+{
+    uint id = dispatch_thread_id.x;
+
+    if (id >= _BoidCount)
+        return;
+
+    BoidData self = _ReadBoids[id];
+    SwarmLifecycleData life = _ReadLifecycle[id];
+
+    if (life.lifecycle.x >= 2.5)
+    {
+        _WriteLifecycle[id] = life;
+        _WriteAlive[id] = 0u;
+        _WriteBoids[id] = self;
+        return;
+    }
+
+    life.lifecycle.y += max(_DeltaTime, 0.0);
+
+    bool expired = _LifetimeEnabled != 0 && life.lifecycle.y >= lerp(_LifetimeMin, _LifetimeMax,
+                                                                     hash01(id ^ 0xA1B2C3D4u));
+
+    if (expired)
+    {
+        life = begin_death(life);
+        _WriteLifecycle[id] = life;
+        _WriteAlive[id] = 0u;
+        _WriteBoids[id] = self;
+        return;
+    }
+
+    float spd_multi = lerp(_SpeedMultiplierMin, _SpeedMultiplierMax, hash01(id ^ 0xB5297A4Du));
+    float max_spd = _MaxSpeed * spd_multi;
+    float nb_r_sq = _NeighborRadius * _NeighborRadius;
+    float sep_r_sq = _SeparationRadius * _SeparationRadius;
+
+    float eps = 0.000001;
+    float3 pos_sum = 0.0;
+    float3 vel_sum = 0.0;
+    float3 sep_sum = 0.0;
+    float3 swarm_pos_sum = 0.0;
+    uint nb_count = 0u;
+    uint sep_count = 0u;
+    uint living_nb_total = 0u;
+
+    // NEIGHBOURS
+    for (uint nb_ind = 0; nb_ind < _BoidCount; nb_ind++)
+    {
+        if (_ReadAlive[nb_ind] == 0u)
+            continue;
+
+        BoidData other = _ReadBoids[nb_ind];
+
+        swarm_pos_sum += other.position;
+        living_nb_total++;
+
+        if (nb_ind == id)
+            continue;
+
+        float3 del = other.position - self.position;
+        float dst_sq = dot(del, del);
+
+        if (dst_sq < nb_r_sq)
+        {
+            pos_sum += other.position;
+            vel_sum += other.velocity;
+            nb_count++;
+        }
+
+        if (dst_sq < sep_r_sq && dst_sq > eps)
+        {
+            float dst = sqrt(dst_sq);
+            float proximity = 1.0 - saturate(dst / _SeparationRadius);
+
+            proximity *= proximity;
+
+            float3 away = -del / dst;
+
+            sep_sum += away * proximity;
+            sep_count++;
+        }
+    }
+
+    // COHESION
+    float3 coh_f = 0.0;
+
+    if (nb_count > 0u)
+    {
+        float3 avg_pos = pos_sum / (float)nb_count;
+        float3 to_center = avg_pos - self.position;
+
+        float dst_to_center = length(to_center);
+
+        if (dst_to_center > eps)
+        {
+            float coh_spd = max_spd * saturate(dst_to_center / _NeighborRadius);
+            float3 desired_vel = to_center / dst_to_center * coh_spd;
+
+            coh_f = desired_vel - self.velocity;
+            coh_f = limit_magnitude(coh_f, _MaxForce);
+            coh_f *= _CohesionWeight;
+        }
+    }
+
+    // ALIGNMENT
+    float3 align_f = 0.0;
+
+    if (nb_count > 0u)
+    {
+        float3 avg_vel = vel_sum / (float)nb_count;
+        float avg_spd_sq = dot(avg_vel, avg_vel);
+
+        if (avg_spd_sq > eps)
+        {
+            align_f = normalize(avg_vel) * max_spd - self.velocity;
+            align_f = limit_magnitude(align_f, _MaxForce);
+            align_f *= _AlignmentWeight;
+        }
+    }
+
+    // SEPARATION
+    float3 sep_f = 0.0;
+
+    if (sep_count > 0u)
+    {
+        sep_f = sep_sum * _SeparationWeight;
+        sep_f = limit_magnitude(sep_f, _MaxForce);
+    }
+
+    // WANDER
+    float phase = _TimeValue * _WanderFrequency + hash01(id) * 20.0;
+    float3 wander_dir = float3(sin(phase * 1.31), cos(phase * 1.17), sin(phase * 0.93));
+
+    if (_WanderPersistence > 0.0)
+    {
+        float4 wander_state = _ReadWanderState[id];
+
+        if (wander_state.w > 0.5)
+        {
+            float blend = 1.0 - exp(-_DeltaTime / max(_WanderPersistence, 0.0001));
+            float3 filtered_dir = lerp(wander_state.xyz, wander_dir, blend);
+            float filtered_len_sq = dot(filtered_dir, filtered_dir);
+
+            if (filtered_len_sq > eps)
+                wander_dir = filtered_dir * rsqrt(filtered_len_sq) * length(wander_dir);
+        }
+    }
+
+    _WriteWanderState[id] = float4(wander_dir, 1.0);
+
+    float3 wander_f = wander_dir * _WanderStrength;
+    float3 global_flock_center = swarm_pos_sum / max((float)living_nb_total, 1.0);
+
+    // VOLUME / BOUNDS
+    float3 b_acc = 0.0;
+    float b_inf = 0.0;
+
+    if (_VolumeAllowExit == 0 && _VolumeShape == 0 && _VolumeRotation.w > 0.999999 &&
+        dot(_VolumeRotation.xyz, _VolumeRotation.xyz) < 0.0000001)
+    {
+        float3 b_min = _BoundsCenter - _BoundsExtents;
+        float3 b_max = _BoundsCenter + _BoundsExtents;
+        float3 margin = min(_BoundsMargin.xxx, _BoundsExtents * 0.9);
+        float3 in_min = b_min + margin;
+        float3 in_max = b_max - margin;
+        float3 future_pos = self.position + self.velocity * _BoundsLookAhead;
+        float eps1 = 0.0001;
+
+        // X walls
+        if (future_pos.x < in_min.x)
+        {
+            float inf = saturate((in_min.x - future_pos.x) / max(margin.x, eps1));
+            inf *= inf;
+            b_acc.x += inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+        else if (future_pos.x > in_max.x)
+        {
+            float inf = saturate((future_pos.x - in_max.x) / max(margin.x, eps1));
+            inf *= inf;
+            b_acc.x -= inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+
+        // Y walls
+        if (future_pos.y < in_min.y)
+        {
+            float inf = saturate((in_min.y - future_pos.y) / max(margin.y, eps1));
+            inf *= inf;
+            b_acc.y += inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+        else if (future_pos.y > in_max.y)
+        {
+            float inf = saturate((future_pos.y - in_max.y) / max(margin.y, eps1));
+            inf *= inf;
+            b_acc.y -= inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+
+        // Z walls
+        if (future_pos.z < in_min.z)
+        {
+            float inf = saturate((in_min.z - future_pos.z) / max(margin.z, eps1));
+            inf *= inf;
+            b_acc.z += inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+        else if (future_pos.z > in_max.z)
+        {
+            float inf = saturate((future_pos.z - in_max.z) / max(margin.z, eps1));
+            inf *= inf;
+            b_acc.z -= inf * _BoundsMaxForce;
+            b_inf = max(b_inf, inf);
+        }
+
+        b_acc *= _BoundsWeight;
+        b_acc = limit_magnitude(b_acc, _BoundsMaxForce);
+    }
+    else
+    {
+        get_volume_steering(self.position, self.velocity, b_acc, b_inf);
+    }
+
+    // ORIGINAL COMBINE
+    float flock_scale = lerp(1.0, 0.25, b_inf);
+    float3 motion_acc = (coh_f + align_f + wander_f) * flock_scale + sep_f;
+
+    motion_acc *= _AccelerationResponse;
+
+    volume_filter_external_forces(self.position, motion_acc);
+
+    float3 acc = motion_acc + b_acc;
+
+    // BASE VELOCITY
+    float3 vel = self.velocity + acc * _DeltaTime;
+    float spd = length(vel);
+    float min_spd = max_spd * 0.5;
+
+    if (spd > max_spd)
+    {
+        vel = vel / spd * max_spd;
+    }
+    else if (spd <= eps)
+    {
+        float3 fallback_dir = length(self.velocity) > eps ? normalize(self.velocity) : float3(0.0, 0.0, 1.0);
+        vel = fallback_dir * min_spd;
+    }
+
+    // STICKY BOX DETOUR
+    float4 prev_route = _ReadObstacleRoute[id];
+    float3 route_waypoint = 0.0;
+    float3 route_goal = global_flock_center;
+    float route_side = 0.0;
+    bool route_active = false;
+    float route_detect = max(_ObstacleDetectionDistance, max_spd * 1.5);
+
+    if (abs(prev_route.w) > 0.5 || box_near_route(self.position, route_detect))
+        route_active = update_box_detour(id, self.position, route_goal, prev_route, route_waypoint, route_side);
+
+    _WriteObstacleRoute[id] = float4(route_waypoint, route_active ? route_side : 0.0);
+
+    // OBSTACLE PLANNING
+    float3 avoid_dir;
+    float obs_threat;
+    float obs_spd_lmt;
+    bool avoiding = plan_obs_avoidance(id, self.position, vel, max_spd, avoid_dir, obs_threat, obs_spd_lmt);
+
+    if (route_active)
+    {
+        float3 to_corner = route_waypoint - self.position;
+        float corner_dst = length(to_corner);
+
+        if (corner_dst > eps)
+        {
+            avoid_dir = to_corner / corner_dst;
+            avoiding = true;
+            obs_threat = max(obs_threat, 0.8);
+            obs_spd_lmt = min(obs_spd_lmt, max(max_spd * _ObstacleMinSpeedFactor, corner_dst * 1.5));
+        }
+    }
+
+    if (avoiding)
+    {
+        float spd1 = max(length(vel), 0.0001);
+        float3 curr_dir = normalize(vel);
+        float max_turn_ang = _ObstacleMaxTurnRate * _DeltaTime;
+        float3 turned_dir = rotate_towards(curr_dir, avoid_dir, max_turn_ang);
+        float hit_dst;
+        float3 hit_n;
+        float contact_rng = max(spd1 * _DeltaTime * 2.0, _ObstacleAgentRadius * 0.5 + 0.02);
+
+        if (find_nearest_swept_hit(self.position, curr_dir, contact_rng, hit_dst, hit_n))
+        {
+            if (dot(turned_dir, hit_n) < 0.0)
+            {
+                float3 tangent = avoid_dir - hit_n * dot(avoid_dir, hit_n);
+                float tangent_len_sq = dot(tangent, tangent);
+
+                if (tangent_len_sq < eps)
+                {
+                    tangent = curr_dir - hit_n * dot(curr_dir, hit_n);
+                    tangent_len_sq = dot(tangent, tangent);
+                }
+
+                if (tangent_len_sq > eps)
+                    turned_dir = normalize(tangent * rsqrt(tangent_len_sq) + hit_n * 0.12);
+            }
+        }
+
+        float escape_spd = max(max_spd * max(_ObstacleMinSpeedFactor, 0.05), 0.01);
+        float target_spd = max(escape_spd, min(spd1, obs_spd_lmt));
+        vel = turned_dir * lerp(spd1, target_spd, smoothstep(0.0, 1.0, obs_threat));
+    }
+    else
+    {
+        float spd1 = length(vel);
+
+        if (spd1 > eps && spd1 < min_spd)
+            vel = vel / spd1 * min_spd;
+    }
+
+    // POSITION
+    float3 pos = self.position + vel * _DeltaTime;
+
+    // OBSTACLE SAFETY
+    if ((_StaticObstacleCount + _DynamicObstacleCount) > 0u)
+    {
+        float3 safety_dir = avoiding ? avoid_dir : (length(vel) > eps ? normalize(vel) : float3(0.0, 0.0, 1.0));
+
+        apply_obs_safety(id, self.position, pos, vel, safety_dir, max_spd);
+    }
+
+    // VOLUME SAFETY
+    if (_VolumeAllowExit == 0 && _VolumeShape == 0 &&
+        _VolumeRotation.w > 0.999999 && dot(_VolumeRotation.xyz, _VolumeRotation.xyz) < 0.0000001)
+    {
+        float3 b_min = _BoundsCenter - _BoundsExtents;
+        float3 b_max = _BoundsCenter + _BoundsExtents;
+        const float safety_offset = 0.001;
+
+        if (pos.x < b_min.x)
+        {
+            pos.x = b_min.x + safety_offset;
+            vel.x = max(vel.x, 0.0);
+        }
+        else if (pos.x > b_max.x)
+        {
+            pos.x = b_max.x - safety_offset;
+            vel.x = min(vel.x, 0.0);
+        }
+
+        if (pos.y < b_min.y)
+        {
+            pos.y = b_min.y + safety_offset;
+            vel.y = max(vel.y, 0.0);
+        }
+        else if (pos.y > b_max.y)
+        {
+            pos.y = b_max.y - safety_offset;
+            vel.y = min(vel.y, 0.0);
+        }
+
+        if (pos.z < b_min.z)
+        {
+            pos.z = b_min.z + safety_offset;
+            vel.z = max(vel.z, 0.0);
+        }
+        else if (pos.z > b_max.z)
+        {
+            pos.z = b_max.z - safety_offset;
+            vel.z = min(vel.z, 0.0);
+        }
+    }
+    else
+    {
+        enforce_volume_boundary(pos, vel);
+    }
+
+    // RESULT
+    BoidData result;
+    result.position = pos;
+    result.velocity = vel;
+
+    _WriteLifecycle[id] = life;
+    _WriteAlive[id] = life.lifecycle.x == 1.0 ? 1u : 0u;
+    _WriteBoids[id] = result;
+
+}

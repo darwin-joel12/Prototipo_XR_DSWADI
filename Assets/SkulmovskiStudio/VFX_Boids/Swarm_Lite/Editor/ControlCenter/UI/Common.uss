@@ -1,0 +1,745 @@
+.root {
+    flex-grow: 1;
+    min-width: 600px;
+}
+
+.studio-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 12px 16px;
+    border-bottom-width: 1px;
+    border-bottom-color: #333333;
+}
+
+.studio-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.studio-name {
+    font-size: 12px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.social-links {
+    flex-direction: row;
+}
+
+.theme-toggle {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 10px;
+    border-radius: 6px;
+    border-width: 1px;
+    overflow: hidden;
+}
+
+.theme-toggle-icon {
+    width: 30px;
+    height: 24px;
+    padding: 10px;
+    -unity-background-scale-mode: scale-and-crop;
+    opacity: 0.35;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+}
+
+.theme-toggle-icon:hover {
+    opacity: 0.6;
+}
+
+.theme-toggle-icon--active {
+    opacity: 1;
+}
+
+.theme-toggle-icon--active:hover {
+    opacity: 1;
+}
+
+#theme-icon-light {
+    border-right-width: 1px;
+}
+
+.social-button {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding: 0 10px;
+    margin-left: 8px;
+    border-radius: 5px;
+    border-width: 1px;
+    background-color: transparent;
+    transition-property: background-color;
+    transition-duration: 0.1s;
+}
+
+.social-button-icon {
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.social-button-label {
+    font-size: 10px;
+    -unity-font-style: bold;
+}
+
+.header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 16px;
+    border-bottom-width: 1px;
+}
+
+.header-text {
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 10px;
+}
+
+.title {
+    font-size: 14px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.subtitle {
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.footer {
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 8px 16px 10px 16px;
+    border-top-width: 1px;
+}
+
+.footer-disclaimer {
+    font-size: 9px;
+    -unity-font-style: italic;
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.footer-buttons-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.footer-spacer {
+    flex-grow: 1;
+}
+
+.footer-link {
+    background-color: transparent;
+    border-width: 0;
+    -unity-font-style: bold;
+    font-size: 12px;
+    padding: 4px 2px;
+    -unity-text-align: middle-left;
+    transition-property: color;
+    transition-duration: 0.1s;
+}
+
+.footer-button {
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 6px 16px;
+    font-size: 11px;
+    transition-property: background-color;
+    transition-duration: 0.1s;
+}
+
+.swarm-ui-search-row {
+    flex-direction: row;
+    align-items: center;
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 0 8px;
+    margin-bottom: 10px;
+    transition-property: border-color;
+    transition-duration: 0.1s;
+}
+
+.swarm-ui-search-icon {
+    width: 11px;
+    height: 11px;
+    margin-right: 7px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border-width: 2px;
+    opacity: 1;
+}
+
+.swarm-ui-search-field {
+    flex-grow: 1;
+    background-color: transparent;
+    border-width: 0;
+    font-size: 11px;
+    margin: 0;
+    padding: 4px 0;
+}
+
+.swarm-ui-search-field .unity-base-text-field__input {
+    background-color: transparent;
+    border-width: 0;
+    padding: 0;
+}
+
+.swarm-ui-hint {
+    font-size: 11px;
+    white-space: normal;
+    padding: 12px;
+}
+
+.swarm-ui-select-button {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    flex-shrink: 0;
+    transition-property: background-color;
+    transition-duration: 0.1s;
+}
+
+.swarm-ui-select-icon {
+    width: 14px;
+    height: 14px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 1;
+}
+
+.swarm-ui-select-button:hover .swarm-ui-select-icon {
+    opacity: 1;
+}
+
+.swarm-ui-dropdown {
+    flex-direction: row;
+    align-items: center;
+    width: 113px;
+    flex-shrink: 0;
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 3px 8px;
+    transition-property: border-color, opacity;
+    transition-duration: 0.1s;
+}
+
+.swarm-ui-dropdown:disabled {
+    opacity: 0.45;
+}
+
+.swarm-ui-dropdown-label {
+    font-size: 10px;
+    flex-grow: 1;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.swarm-ui-dropdown-chevron {
+    width: 8px;
+    height: 8px;
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 8px;
+    border-bottom-width: 0;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.swarm-ui-dropdown-popup {
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.swarm-ui-dropdown-popup-item {
+    font-size: 10px;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.swarm-ui-dropdown-popup-item--selected {
+    -unity-font-style: bold;
+}
+
+.swarm-ui-primary-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    border-radius: 5px;
+    border-width: 0;
+    padding: 0 12px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin: 0;
+    flex-shrink: 0;
+    transition-property: opacity, scale;
+    transition-duration: 0.1s;
+}
+
+.swarm-ui-primary-button:hover {
+    opacity: 0.92;
+    scale: 1.01 1.01;
+}
+
+.swarm-ui-primary-button:active {
+    scale: 0.98 0.98;
+}
+
+.swarm-ui-primary-button:disabled {
+    opacity: 0.6;
+    scale: 1 1;
+}
+
+.swarm-ui-header-button {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 12px;
+    margin-left: 10px;
+    border-radius: 5px;
+    border-width: 1px;
+    background-color: transparent;
+    flex-shrink: 0;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.swarm-ui-header-button-icon {
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.swarm-ui-header-button-label {
+    font-size: 10px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.swarm-ui-tool-body {
+    flex-grow: 1;
+    padding: 16px;
+}
+
+.swarm-ui-tool-toolbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.swarm-ui-tool-toolbar-label {
+    font-size: 10px;
+    margin-right: 6px;
+}
+
+.swarm-ui-tool-toolbar-value {
+    font-size: 12px;
+    -unity-font-style: bold;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.swarm-ui-tool-option-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 30px;
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+}
+
+.swarm-ui-tool-option-toggle {
+    margin: 0;
+    font-size: 10px;
+}
+
+.swarm-ui-tool-option-toggle .unity-toggle__input {
+    margin: 0 7px 0 0;
+}
+
+.swarm-ui-tool-option-toggle .unity-toggle__checkmark {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border-width: 1px;
+}
+
+.swarm-ui-table-header {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 7px 5px 13px;
+    border-bottom-width: 1px;
+    height: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    flex-shrink: 0;
+}
+
+.swarm-ui-table-header-label {
+    font-size: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.swarm-ui-table-scroll {
+    flex-grow: 1;
+    min-height: 220px;
+    border-width: 1px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 4px;
+    background-color: tomato;
+}
+
+.swarm-ui-table-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition-property: background-color;
+    transition-duration: 0.1s;
+    height: 30px;
+    max-height: 30px;
+}
+
+.swarm-ui-object-button {
+    background-color: transparent;
+    border-width: 0;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    padding: 2px 4px;
+    margin: 0 6px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.swarm-ui-object-button:hover {
+    background-color: transparent;
+}
+
+.swarm-ui-resolution-field {
+    margin: 0 8px 0 0;
+    height: 24px;
+}
+
+.swarm-ui-resolution-field .unity-base-field__input {
+    border-width: 1px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.swarm-ui-readonly-cell {
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.swarm-ui-status-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 21px;
+
+    border-width: 1px;
+    border-radius: 6px;
+
+    padding: 4px 6px;
+    margin: 0 4px;
+
+    font-size: 9px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+
+    flex-shrink: 0;
+    background-color: tomato;
+}
+
+.swarm-ui-status-badge--visible {
+    display: flex;
+}
+
+.swarm-ui-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.swarm-ui-action-button {
+    height: 23px;
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 0 8px;
+    margin: 0 0 0 4px;
+    font-size: 9px;
+    -unity-font-style: bold;
+}
+
+.swarm-ui-action-button--danger {
+    background-color: transparent;
+}
+
+.swarm-ui-summary-strip {
+    flex-direction: row;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+    border-width: 1px;
+    border-radius: 6px;
+}
+
+.swarm-ui-summary-text {
+    font-size: 10px;
+    white-space: normal;
+}
+
+.swarm-ui-settings-foldout {
+    margin-bottom: 8px;
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 4px 8px 7px 8px;
+}
+
+.swarm-ui-settings-foldout > .unity-foldout__toggle {
+    -unity-font-style: bold;
+    font-size: 10px;
+}
+
+.swarm-ui-settings-foldout .unity-base-field {
+    margin-top: 4px;
+}
+
+.swarm-ui-settings-note {
+    font-size: 9px;
+    white-space: normal;
+    margin-top: 5px;
+}
+
+.swarm-ui-footer-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.swarm-ui-footer-secondary {
+    flex-grow: 1;
+    height: 28px;
+    border-width: 1px;
+    border-radius: 5px;
+    font-size: 10px;
+    -unity-font-style: bold;
+}
+
+.swarm-ui-footer-primary {
+    flex-grow: 1;
+    height: 28px;
+    margin-left: 8px;
+}
+
+.swarm-ui-filter-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.swarm-ui-filter-search {
+    flex-grow: 1;
+    margin-right: 8px;
+}
+
+.swarm-ui-filter-popup {
+    min-width: 150px;
+}
+
+.swarm-ui-filter-search .unity-base-text-field__input {
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+}
+
+.swarm-ui-filter-popup .unity-base-field__input {
+    border-width: 1px;
+    border-radius: 6px;
+}
+
+.swarm-ui-empty-state {
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding: 18px;
+}
+
+.swarm-ui-settings-foldout .unity-base-field__label {
+    font-size: 10px;
+}
+
+.swarm-ui-settings-foldout .unity-base-field__input {
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+.swarm-ui-table-frame {
+    flex-direction: column;
+    flex-grow: 1;
+    border-width: 1px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.swarm-ui-table-frame > .swarm-ui-table-header {
+    flex-shrink: 0;
+    border-top-width: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    margin: 0;
+}
+
+.swarm-ui-table-frame > .swarm-ui-table-scroll {
+    flex-grow: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 4px;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+}
+
+.swarm-ui-table-header-flex {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.swarm-ui-table-cell-flex {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.swarm-ui-action-icon-button {
+    width: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    height: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    padding: 0;
+    margin: 0 0 0 4px;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.swarm-ui-action-icon {
+    width: 14px;
+    height: 14px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.swarm-ui-footer-summary {
+    flex-direction: row;
+    align-items: center;
+    min-height: 24px;
+    margin-bottom: 11px;
+    padding: 3px 8px;
+}
+
+.swarm-ui-footer-action-spaced {
+    margin-right: 8px;
+}
+
+.swarm-ui-tool-header-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.swarm-ui-tool-navigation {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.swarm-ui-tool-nav-button {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 5px;
+    margin-left: 0;
+    margin-right: 4px;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: transparent;
+}
+
+.swarm-ui-tool-nav-icon {
+    flex-grow: 1;
+}
+
+.swarm-ui-overview-status-filter {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+    flex-shrink: 0;
+}
+
+.swarm-ui-table-header-fixed {
+    flex-shrink: 0;
+}
+
+.swarm-ui-table-header-slot-label {
+    flex-grow: 1;
+}
+
+.swarm-ui-object-name {
+    flex-grow: 1;
+    min-width: 0;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.swarm-ui-action-icon-button {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.swarm-ui-action-icon-button:disabled {
+    opacity: 0.42;
+}

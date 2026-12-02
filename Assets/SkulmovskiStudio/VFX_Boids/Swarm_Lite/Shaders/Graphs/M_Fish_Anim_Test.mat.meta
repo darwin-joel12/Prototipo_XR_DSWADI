@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 16efca09dc5d471d8d2a0d4341096c41
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 424642
+  packageName: "Boids VFX \xB7 Lite \xB7 Fish Schools"
+  packageVersion: 1.0.15
+  assetPath: Assets/SkulmovskiStudio/VFX_Boids/Swarm_Lite/Shaders/Graphs/M_Fish_Anim_Test.mat
+  uploadId: 1041446
