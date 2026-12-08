@@ -4,13 +4,13 @@ public class NadarEnCirculos : MonoBehaviour
 {
     [Header("Configuración de Nado")]
     public float radio = 2.0f;
-    public float velocidad = 1.0f;
-    public float alturaOnda = 0.15f;
+    public float velocidad = 0.35f;
+    public float alturaOnda = 0.06f;
     public bool sentidoHorario = true;
 
     [Header("Límite del Agua")]
-    public float nivelMaximoAgua = 1.1f; // Altura Y debajo de la superficie del agua
-    public float velocidadRegreso = 2.5f; // Qué tan rápido baja si lo sueltas en el aire
+    public float nivelMaximoAgua = 1.1f;
+    public float velocidadRegreso = 2.5f;
 
     [HideInInspector]
     public bool estaAgarrado = false;
@@ -18,10 +18,17 @@ public class NadarEnCirculos : MonoBehaviour
     private Vector3 centro;
     private float anguloActual;
     private float alturaObjetivo;
+    private Rigidbody rb;
 
     void Start()
     {
-        // Guarda la altura inicial sumergida como límite máximo
+        rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.useGravity = false;
+        }
+
         nivelMaximoAgua = transform.position.y;
         alturaObjetivo = nivelMaximoAgua;
         anguloActual = Random.Range(0f, 360f);
@@ -32,7 +39,6 @@ public class NadarEnCirculos : MonoBehaviour
     {
         if (estaAgarrado) return;
 
-        // Si fue soltado arriba del agua, baja suavemente hasta nivelMaximoAgua
         if (transform.position.y > nivelMaximoAgua + 0.05f)
         {
             alturaObjetivo = Mathf.MoveTowards(alturaObjetivo, nivelMaximoAgua, velocidadRegreso * Time.deltaTime);
@@ -47,7 +53,7 @@ public class NadarEnCirculos : MonoBehaviour
 
         Vector3 nuevaPosicion = new Vector3(x, y, z);
         Vector3 direccionMirada = nuevaPosicion - transform.position;
-        if (direccionMirada != Vector3.zero)
+        if (direccionMirada.sqrMagnitude > 0.0001f)
         {
             transform.rotation = Quaternion.LookRotation(direccionMirada);
         }
@@ -63,7 +69,14 @@ public class NadarEnCirculos : MonoBehaviour
     public void AlSoltar()
     {
         estaAgarrado = false;
-        // Toma la altura actual; si quedó arriba del agua, Update() lo bajará solo
+        if (rb != null)
+        {
+            // Limpia cualquier velocidad residual y vuelve a modo estable
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
+
         alturaObjetivo = transform.position.y;
         centro = transform.position - new Vector3(Mathf.Cos(anguloActual) * radio, 0, Mathf.Sin(anguloActual) * radio);
     }
