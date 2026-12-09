@@ -17,6 +17,16 @@ public class InfoEspecie : MonoBehaviour
     public TextMeshProUGUI textoDetalle;
 
     private static Process procesoVozActual;
+    private static bool sintetizadorPrecalentado = false;
+
+    private void Start()
+    {
+        if (!sintetizadorPrecalentado)
+        {
+            sintetizadorPrecalentado = true;
+            PrecalentarVoz();
+        }
+    }
 
     public void MostrarInformacion()
     {
@@ -50,17 +60,45 @@ public class InfoEspecie : MonoBehaviour
             textoDetalle.text = descripcion;
 
         HablarTexto(nombreEspecie + ". " + descripcion);
+
         if (ContadorEspecies.instancia != null)
         {
             ContadorEspecies.instancia.RegistrarEspecie(nombreEspecie);
         }
     }
 
+    private void PrecalentarVoz()
+    {
+        try
+        {
+            string cmd =
+                "Add-Type -AssemblyName System.Speech; " +
+                "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
+                "$v = $s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name -like 'es*' } | Select-Object -First 1; " +
+                "if ($v) { $s.SelectVoice($v.VoiceInfo.Name) }";
+
+            ProcessStartInfo psi = new ProcessStartInfo
+            {
+                FileName = "powershell.exe",
+                Arguments = $"-NoProfile -WindowStyle Hidden -Command \"{cmd}\"",
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
+
+            Process p = Process.Start(psi);
+            if (p != null)
+            {
+                p.WaitForExit(2000);
+                if (!p.HasExited) p.Kill();
+            }
+        }
+        catch { }
+    }
+
     private void HablarTexto(string texto)
     {
         DetenerVoz();
 
-        // Codifica en Base64 UTF-8 para evitar problemas con tildes, ñ y comillas
         string textoLimpio = texto.Replace("\r", " ").Replace("\n", " ");
         string textoBase64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(textoLimpio));
 
@@ -69,9 +107,10 @@ public class InfoEspecie : MonoBehaviour
             "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
             "$vozEs = $s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.Name -like 'es*' } | Select-Object -First 1; " +
             "if ($vozEs) { $s.SelectVoice($vozEs.VoiceInfo.Name) }; " +
-            "$s.Rate = 0; " +
+            "$s.Rate = 1; " +
             "$txt = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('" + textoBase64 + "')); " +
-            "$s.Speak($txt);";
+            "$s.SpeakAsync($txt) | Out-Null; " +
+            "Start-Sleep -Seconds 25;";
 
         ProcessStartInfo psi = new ProcessStartInfo
         {
